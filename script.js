@@ -21,10 +21,28 @@ let contracts = loadContracts();
 function loadTasks() {
   try {
     const savedTasks = JSON.parse(localStorage.getItem(STORAGE_KEY));
-    return Array.isArray(savedTasks) ? savedTasks : [];
+    return Array.isArray(savedTasks) ? savedTasks.filter(isValidStoredTask) : [];
   } catch (error) {
     return [];
   }
+}
+
+function isValidStoredTask(task) {
+  return Boolean(
+    task &&
+    typeof task.id === "string" &&
+    typeof task.title === "string" &&
+    task.title.trim() &&
+    typeof task.project === "string" &&
+    task.project.trim() &&
+    typeof task.deadline === "string" &&
+    /^\d{4}-\d{2}-\d{2}$/.test(task.deadline) &&
+    Number.isFinite(task.estimate) &&
+    task.estimate > 0 &&
+    task.estimate * 2 % 1 === 0 &&
+    ALLOWED_STATUSES.includes(task.status) &&
+    (task.contractId == null || typeof task.contractId === "string")
+  );
 }
 
 function saveTasks() {
