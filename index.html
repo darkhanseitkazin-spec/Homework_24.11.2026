@@ -10,139 +10,124 @@
   <style type="text/tailwindcss">
     @theme {
       --font-sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      --color-page-text: #1f2937;
-      --color-page-background: #f4f6fb;
       --color-primary: #4f46e5;
-      --color-primary-hover: #4338ca;
       --color-on-primary: #ffffff;
       --color-surface: #ffffff;
-      --color-on-surface: #111827;
-      --color-on-surface-variant: #64748b;
-      --color-outline: #cbd5e1;
-      --color-outline-variant: #e5e7eb;
-      --color-error: #b91c1c;
-      --color-page-glow: rgba(99, 102, 241, 0.12);
-      --color-focus: #6366f1;
-      --color-focus-ring: rgba(99, 102, 241, 0.14);
-      --color-button-shadow: rgba(79, 70, 229, 0.24);
-      --color-status-planned: #4338ca;
-      --color-status-planned-background: #eef2ff;
-      --color-status-progress: #a16207;
-      --color-status-progress-background: #fef9c3;
-      --color-status-done: #047857;
-      --color-status-done-background: #d1fae5;
-      --color-danger-outline: #fecaca;
-      --color-danger-outline-hover: #fca5a5;
-      --color-danger-background: #fef2f2;
-      --color-danger-ring: rgba(220, 38, 38, 0.2);
+      --color-on-surface: #1f1b20;
+      --color-on-surface-variant: #49454f;
+      --color-outline: #79747e;
+      --color-page-background: #f7f5ff;
+      --color-primary-container: #e0e7ff;
+      --color-on-primary-container: #1e1b4b;
+      --color-secondary-container: #e8def8;
+      --color-on-secondary-container: #1d192b;
+      --color-error: #b3261e;
+      --color-error-container: #f9dedc;
+      --color-on-error-container: #410e0b;
       --radius-field: 12px;
-      --radius-card: 16px;
-      --radius-page-card: 28px;
-      --radius-delete: 8px;
+      --radius-card: 28px;
       --radius-pill: 999px;
-      --shadow-page-card: 0 18px 45px rgba(31, 41, 55, 0.07);
-      --shadow-card: 0 8px 24px rgba(31, 41, 55, 0.04);
-      --shadow-button: 0 8px 18px var(--color-button-shadow);
+      --shadow-card: 0 4px 16px rgba(31, 27, 32, 0.08);
     }
   </style>
 </head>
-<body>
-  <main class="page">
-    <header class="page__header">
-      <p class="eyebrow">Мои проекты</p>
-      <h1>Трекер задач</h1>
-      <p class="page__description">Добавляйте задачи и держите сроки под контролем.</p>
+<body class="min-w-80 bg-page-background font-sans text-on-surface">
+  <main class="mx-auto w-full max-w-[1080px] px-2.5 py-9 pb-20 sm:px-4 sm:py-14">
+    <header class="mb-8">
+      <p class="mb-2 text-xs font-bold uppercase tracking-[0.12em] text-primary">Мои проекты</p>
+      <h1 class="mb-2.5 text-[clamp(34px,6vw,52px)] font-bold leading-tight tracking-[-0.04em] text-on-surface">Трекер задач</h1>
+      <p class="text-[17px] text-on-surface-variant">Добавляйте задачи и держите сроки под контролем.</p>
     </header>
 
     <div class="lg:grid lg:grid-cols-2 lg:items-start lg:gap-8">
-      <section class="card lg:mb-0" aria-labelledby="new-contract-title">
-        <h2 id="new-contract-title">Новый контракт</h2>
+      <section class="mb-10 rounded-card border border-outline/20 bg-surface p-6 shadow-card lg:mb-0" aria-labelledby="new-contract-title">
+        <h2 id="new-contract-title" class="mb-6 text-2xl font-bold text-on-surface">Новый контракт</h2>
 
         <form id="contract-form" novalidate>
-          <div class="form-grid">
-            <label class="field">
-              <span>Название</span>
-              <input id="contract-name" name="name" type="text" placeholder="Например, Поддержка сайта" required>
+          <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+            <label class="grid gap-2">
+              <span class="font-bold">Название</span>
+              <input class="min-h-11 w-full rounded-field border border-outline bg-surface px-3.5 py-2.5 text-on-surface outline-none transition focus:border-primary focus:ring-3 focus:ring-primary/20" id="contract-name" name="name" type="text" placeholder="Например, Поддержка сайта" required>
             </label>
 
-            <label class="field">
-              <span>Лимит часов</span>
-              <input id="contract-limit" name="limit" type="number" min="0.5" step="0.5" placeholder="10" inputmode="decimal" required>
+            <label class="grid gap-2">
+              <span class="font-bold">Лимит часов</span>
+              <input class="min-h-11 w-full rounded-field border border-outline bg-surface px-3.5 py-2.5 text-on-surface outline-none transition focus:border-primary focus:ring-3 focus:ring-primary/20" id="contract-limit" name="limit" type="number" min="0.5" step="0.5" placeholder="10" inputmode="decimal" required>
             </label>
           </div>
 
-          <p id="contract-form-error" class="form-error" role="alert" aria-live="polite"></p>
-          <button class="button w-full sm:w-auto" type="submit">Добавить контракт</button>
+          <p id="contract-form-error" class="my-4 min-h-5 text-sm font-semibold text-error" role="alert" aria-live="polite"></p>
+          <button class="min-h-11 w-full rounded-field bg-primary px-5 py-3 font-bold text-on-primary shadow-md transition hover:bg-primary/90 active:translate-y-px sm:w-auto" type="submit">Добавить контракт</button>
         </form>
       </section>
 
-      <section class="card lg:mb-0" aria-labelledby="new-task-title">
-        <h2 id="new-task-title">Новая задача</h2>
+      <section class="mb-10 rounded-card border border-outline/20 bg-surface p-6 shadow-card lg:mb-0" aria-labelledby="new-task-title">
+        <h2 id="new-task-title" class="mb-6 text-2xl font-bold text-on-surface">Новая задача</h2>
 
         <form id="task-form" novalidate>
-          <div class="form-grid">
-            <label class="field field--wide">
-              <span>Название</span>
-              <input id="title" name="title" type="text" placeholder="Например, написать отчёт" required>
+          <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+            <label class="grid gap-2 sm:col-span-2">
+              <span class="font-bold">Название</span>
+              <input class="min-h-11 w-full rounded-field border border-outline bg-surface px-3.5 py-2.5 text-on-surface outline-none transition focus:border-primary focus:ring-3 focus:ring-primary/20" id="title" name="title" type="text" placeholder="Например, написать отчёт" required>
             </label>
 
-            <label class="field">
-              <span>Проект</span>
-              <input id="project" name="project" type="text" placeholder="Например, Альфа" required>
+            <label class="grid gap-2">
+              <span class="font-bold">Проект</span>
+              <input class="min-h-11 w-full rounded-field border border-outline bg-surface px-3.5 py-2.5 text-on-surface outline-none transition focus:border-primary focus:ring-3 focus:ring-primary/20" id="project" name="project" type="text" placeholder="Например, Альфа" required>
             </label>
 
-            <label class="field">
-              <span>Срок</span>
-              <input id="deadline" name="deadline" type="date" required>
+            <label class="grid gap-2">
+              <span class="font-bold">Срок</span>
+              <input class="min-h-11 w-full rounded-field border border-outline bg-surface px-3.5 py-2.5 text-on-surface outline-none transition focus:border-primary focus:ring-3 focus:ring-primary/20" id="deadline" name="deadline" type="date" required>
             </label>
 
-            <label class="field">
-              <span>Оценка в часах</span>
-              <input id="estimate" name="estimate" type="number" min="0.5" step="0.5" placeholder="1,5" inputmode="decimal" required>
+            <label class="grid gap-2">
+              <span class="font-bold">Оценка в часах</span>
+              <input class="min-h-11 w-full rounded-field border border-outline bg-surface px-3.5 py-2.5 text-on-surface outline-none transition focus:border-primary focus:ring-3 focus:ring-primary/20" id="estimate" name="estimate" type="number" min="0.5" step="0.5" placeholder="1,5" inputmode="decimal" required>
             </label>
 
-            <label class="field">
-              <span>Статус</span>
-              <select id="status" name="status" required>
+            <label class="grid gap-2">
+              <span class="font-bold">Статус</span>
+              <select class="min-h-11 w-full rounded-field border border-outline bg-surface px-3.5 py-2.5 text-on-surface outline-none transition focus:border-primary focus:ring-3 focus:ring-primary/20" id="status" name="status" required>
                 <option value="В плане">В плане</option>
                 <option value="В работе">В работе</option>
                 <option value="Готово">Готово</option>
               </select>
             </label>
 
-            <label class="field">
-              <span>Контракт</span>
-              <select id="contract" name="contract">
+            <label class="grid gap-2">
+              <span class="font-bold">Контракт</span>
+              <select class="min-h-11 w-full rounded-field border border-outline bg-surface px-3.5 py-2.5 text-on-surface outline-none transition focus:border-primary focus:ring-3 focus:ring-primary/20" id="contract" name="contract">
                 <option value="">Без контракта</option>
               </select>
             </label>
           </div>
 
-          <p id="form-error" class="form-error" role="alert" aria-live="polite"></p>
-          <button class="button" type="submit">Добавить задачу</button>
+          <p id="form-error" class="my-4 min-h-5 text-sm font-semibold text-error" role="alert" aria-live="polite"></p>
+          <button class="min-h-11 w-full rounded-field bg-primary px-5 py-3 font-bold text-on-primary shadow-md transition hover:bg-primary/90 active:translate-y-px" type="submit">Добавить задачу</button>
         </form>
       </section>
     </div>
 
-    <section class="contracts" aria-labelledby="contracts-title">
-      <h2 id="contracts-title">Контракты</h2>
-      <div id="contracts-list" class="contracts__list"></div>
-      <p id="contracts-empty-state" class="empty-state">Контрактов пока нет</p>
+    <section class="mb-10" aria-labelledby="contracts-title">
+      <h2 id="contracts-title" class="mb-5 text-2xl font-bold text-on-surface">Контракты</h2>
+      <div id="contracts-list" class="grid grid-cols-[repeat(auto-fit,minmax(280px,1fr))] gap-3 [&_.contract]:rounded-card [&_.contract]:border [&_.contract]:border-outline/20 [&_.contract]:bg-surface [&_.contract]:p-5 [&_.contract]:shadow-card [&_.contract__title]:mb-4 [&_.contract__title]:[overflow-wrap:anywhere] [&_.contract__title]:text-[17px] [&_.contract__title]:font-bold [&_.contract__metrics]:grid [&_.contract__metrics]:grid-cols-3 [&_.contract__metrics]:gap-x-5 [&_.contract__metrics]:gap-y-3 [&_.summary__metric]:grid [&_.summary__metric]:gap-1 [&_.summary__label]:text-sm [&_.summary__label]:text-on-surface-variant [&_.summary__value]:m-0 [&_.summary__value]:font-bold"></div>
+      <p id="contracts-empty-state" class="rounded-card border border-dashed border-outline p-8 text-center text-on-surface-variant">Контрактов пока нет</p>
     </section>
 
-    <section class="summaries" aria-labelledby="summaries-title">
-      <h2 id="summaries-title">Итоги по проектам</h2>
-      <div id="project-summaries" class="summaries__list"></div>
-      <p id="summaries-empty-state" class="empty-state">Задач пока нет</p>
+    <section class="mb-10" aria-labelledby="summaries-title">
+      <h2 id="summaries-title" class="mb-5 text-2xl font-bold text-on-surface">Итоги по проектам</h2>
+      <div id="project-summaries" class="grid grid-cols-[repeat(auto-fit,minmax(280px,1fr))] gap-3 [&_.summary]:rounded-card [&_.summary]:border [&_.summary]:border-outline/20 [&_.summary]:bg-surface [&_.summary]:p-5 [&_.summary]:shadow-card [&_.summary__title]:mb-4 [&_.summary__title]:[overflow-wrap:anywhere] [&_.summary__title]:text-[17px] [&_.summary__title]:font-bold [&_.summary__metrics]:grid [&_.summary__metrics]:grid-cols-2 [&_.summary__metrics]:gap-x-5 [&_.summary__metrics]:gap-y-3 [&_.summary__metric]:grid [&_.summary__metric]:gap-1 [&_.summary__label]:text-sm [&_.summary__label]:text-on-surface-variant [&_.summary__value]:m-0 [&_.summary__value]:font-bold"></div>
+      <p id="summaries-empty-state" class="rounded-card border border-dashed border-outline p-8 text-center text-on-surface-variant">Задач пока нет</p>
     </section>
 
-    <section class="tasks" aria-labelledby="tasks-title">
-      <div class="tasks__heading">
-        <h2 id="tasks-title">Задачи</h2>
-        <span id="tasks-count" class="tasks__count">0 задач</span>
+    <section aria-labelledby="tasks-title">
+      <div class="mb-5 flex items-baseline justify-between gap-4">
+        <h2 id="tasks-title" class="mb-0 text-2xl font-bold text-on-surface">Задачи</h2>
+        <span id="tasks-count" class="text-sm text-on-surface-variant">0 задач</span>
       </div>
-      <div id="tasks-list" class="tasks__list [&_.task]:gap-3 [&_.task]:p-4 [&_.task__main]:min-w-0 [&_.task__title]:line-clamp-2 [&_.task__delete]:min-h-11 sm:[&_.task]:gap-5 sm:[&_.task]:px-[22px] sm:[&_.task]:py-5 sm:[&_.task__title]:line-clamp-none md:[&_.task]:grid-cols-2 md:[&_.task__main]:col-span-2 lg:[&_.task]:grid-cols-[minmax(190px,1.4fr)_repeat(3,minmax(95px,0.65fr))_auto_auto] lg:[&_.task__main]:col-span-1"></div>
-      <p id="empty-state" class="empty-state">Задач пока нет. Добавьте первую задачу выше.</p>
+      <div id="tasks-list" class="grid gap-3 [&_.task]:grid-cols-1 [&_.task]:items-center [&_.task]:gap-3 [&_.task]:rounded-card [&_.task]:border [&_.task]:border-outline/20 [&_.task]:bg-surface [&_.task]:p-4 [&_.task]:shadow-card [&_.task__main]:min-w-0 [&_.task__title]:mb-1 [&_.task__title]:line-clamp-2 [&_.task__title]:[overflow-wrap:anywhere] [&_.task__title]:font-bold [&_.task__project]:[overflow-wrap:anywhere] [&_.task__project]:text-sm [&_.task__project]:text-on-surface-variant [&_.task__meta]:grid [&_.task__meta]:gap-1 [&_.task__meta-label]:text-sm [&_.task__meta-label]:text-on-surface-variant [&_.task__meta-value]:text-sm [&_.task__meta-value]:font-bold [&_.status]:justify-self-start [&_.status]:rounded-pill [&_.status]:px-2.5 [&_.status]:py-1.5 [&_.status]:text-sm [&_.status]:font-bold [&_.status--planned]:bg-primary-container [&_.status--planned]:text-on-primary-container [&_.status--progress]:bg-secondary-container [&_.status--progress]:text-on-secondary-container [&_.status--done]:bg-primary-container [&_.status--done]:text-on-primary-container [&_.task__delete]:min-h-11 [&_.task__delete]:w-full [&_.task__delete]:rounded-field [&_.task__delete]:border [&_.task__delete]:border-outline [&_.task__delete]:bg-surface [&_.task__delete]:px-3.5 [&_.task__delete]:py-2.5 [&_.task__delete]:font-bold [&_.task__delete]:text-on-surface-variant [&_.task__delete]:transition [&_.task__delete]:hover:bg-page-background sm:[&_.task]:grid-cols-2 sm:[&_.task]:gap-5 sm:[&_.task]:px-[22px] sm:[&_.task]:py-5 sm:[&_.task__title]:line-clamp-none sm:[&_.task__delete]:justify-self-end sm:[&_.task__delete]:w-auto md:[&_.task__main]:col-span-2 lg:[&_.task]:grid-cols-[minmax(190px,1.4fr)_repeat(3,minmax(95px,0.65fr))_auto_auto] lg:[&_.task__main]:col-span-1"></div>
+      <p id="empty-state" class="rounded-card border border-dashed border-outline p-8 text-center text-on-surface-variant">Задач пока нет. Добавьте первую задачу выше.</p>
     </section>
   </main>
 

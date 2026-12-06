@@ -142,9 +142,9 @@ function createMeta(label, value) {
   const labelElement = document.createElement("span");
   const valueElement = document.createElement("span");
 
-  container.className = "task__meta";
-  labelElement.className = "task__meta-label";
-  valueElement.className = "task__meta-value";
+  container.className = "task__meta grid gap-1";
+  labelElement.className = "task__meta-label text-sm text-on-surface-variant";
+  valueElement.className = "task__meta-value text-sm font-bold";
   labelElement.textContent = label;
   valueElement.textContent = value;
   container.append(labelElement, valueElement);
@@ -161,12 +161,12 @@ function createTaskElement(task) {
   const deleteButton = document.createElement("button");
   const contract = contracts.find((item) => item.id === task.contractId);
 
-  taskElement.className = "task";
-  main.className = "task__main";
-  title.className = "task__title";
-  project.className = "task__project";
-  status.className = `status ${getStatusClass(task.status)}`;
-  deleteButton.className = "task__delete";
+  taskElement.className = "task grid grid-cols-1 items-center gap-3 rounded-card border border-outline/20 bg-surface p-4 shadow-card sm:grid-cols-2 sm:gap-5 sm:px-[22px] sm:py-5 lg:grid-cols-[minmax(190px,1.4fr)_repeat(3,minmax(95px,0.65fr))_auto_auto]";
+  main.className = "task__main min-w-0 md:col-span-2 lg:col-span-1";
+  title.className = "task__title mb-1 line-clamp-2 font-bold [overflow-wrap:anywhere] sm:line-clamp-none";
+  project.className = "task__project text-sm text-on-surface-variant [overflow-wrap:anywhere]";
+  status.className = `status ${getStatusClass(task.status)} justify-self-start rounded-pill bg-primary-container px-2.5 py-1.5 text-sm font-bold text-on-primary-container`;
+  deleteButton.className = "task__delete min-h-11 w-full rounded-field border border-outline bg-surface px-3.5 py-2.5 font-bold text-on-surface-variant transition hover:bg-page-background sm:w-auto sm:justify-self-end";
   deleteButton.type = "button";
 
   title.textContent = task.title;
@@ -202,9 +202,9 @@ function createContractElement(contract) {
   const taskHours = getContractHours(contract.id);
   const remainingHours = contract.limit - taskHours;
 
-  contractElement.className = "contract";
-  title.className = "contract__title";
-  metrics.className = "contract__metrics";
+  contractElement.className = "contract rounded-card border border-outline/20 bg-surface p-5 shadow-card";
+  title.className = "contract__title mb-4 text-[17px] font-bold [overflow-wrap:anywhere]";
+  metrics.className = "contract__metrics grid grid-cols-3 gap-x-5 gap-y-3";
   title.textContent = contract.name;
   metrics.append(
     createSummaryMetric("Лимит", formatEstimate(contract.limit)),
@@ -289,9 +289,9 @@ function createSummaryMetric(label, value) {
   const term = document.createElement("dt");
   const description = document.createElement("dd");
 
-  metric.className = "summary__metric";
-  term.className = "summary__label";
-  description.className = "summary__value";
+  metric.className = "summary__metric grid gap-1";
+  term.className = "summary__label text-sm text-on-surface-variant";
+  description.className = "summary__value m-0 font-bold";
   term.textContent = label;
   description.textContent = value;
   metric.append(term, description);
@@ -304,9 +304,9 @@ function createProjectSummaryElement(summary) {
   const title = document.createElement("h3");
   const metrics = document.createElement("dl");
 
-  summaryElement.className = "summary";
-  title.className = "summary__title";
-  metrics.className = "summary__metrics";
+  summaryElement.className = "summary rounded-card border border-outline/20 bg-surface p-5 shadow-card";
+  title.className = "summary__title mb-4 text-[17px] font-bold [overflow-wrap:anywhere]";
+  metrics.className = "summary__metrics grid grid-cols-2 gap-x-5 gap-y-3";
   title.textContent = summary.project;
   metrics.append(
     createSummaryMetric("Задачи", `${summary.tasksCount} ${getTasksWord(summary.tasksCount)}`),
