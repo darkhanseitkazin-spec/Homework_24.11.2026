@@ -59,12 +59,7 @@ function isValidDateString(date) {
 }
 
 function saveTasks(tasksToSave = tasks) {
-  try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(tasksToSave));
-    return true;
-  } catch (error) {
-    return false;
-  }
+  return saveToStorage(STORAGE_KEY, tasksToSave);
 }
 
 function loadContracts() {
@@ -89,9 +84,14 @@ function isValidStoredContract(contract) {
 }
 
 function saveContracts(contractsToSave = contracts) {
+  return saveToStorage(CONTRACTS_STORAGE_KEY, contractsToSave);
+}
+
+function saveToStorage(key, value) {
   try {
-    localStorage.setItem(CONTRACTS_STORAGE_KEY, JSON.stringify(contractsToSave));
-    return true;
+    const serializedValue = JSON.stringify(value);
+    localStorage.setItem(key, serializedValue);
+    return localStorage.getItem(key) === serializedValue;
   } catch (error) {
     return false;
   }
