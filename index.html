@@ -19,73 +19,75 @@
       <p class="page__description">Добавляйте задачи и держите сроки под контролем.</p>
     </header>
 
-    <section class="card" aria-labelledby="new-contract-title">
-      <h2 id="new-contract-title">Новый контракт</h2>
+    <div class="lg:grid lg:grid-cols-2 lg:items-start lg:gap-8">
+      <section class="card lg:mb-0" aria-labelledby="new-contract-title">
+        <h2 id="new-contract-title">Новый контракт</h2>
 
-      <form id="contract-form" novalidate>
-        <div class="form-grid">
-          <label class="field">
-            <span>Название</span>
-            <input id="contract-name" name="name" type="text" placeholder="Например, Поддержка сайта" required>
-          </label>
+        <form id="contract-form" novalidate>
+          <div class="form-grid">
+            <label class="field">
+              <span>Название</span>
+              <input id="contract-name" name="name" type="text" placeholder="Например, Поддержка сайта" required>
+            </label>
 
-          <label class="field">
-            <span>Лимит часов</span>
-            <input id="contract-limit" name="limit" type="number" min="0.5" step="0.5" placeholder="10" inputmode="decimal" required>
-          </label>
-        </div>
+            <label class="field">
+              <span>Лимит часов</span>
+              <input id="contract-limit" name="limit" type="number" min="0.5" step="0.5" placeholder="10" inputmode="decimal" required>
+            </label>
+          </div>
 
-        <p id="contract-form-error" class="form-error" role="alert" aria-live="polite"></p>
-        <button class="button" type="submit">Добавить контракт</button>
-      </form>
-    </section>
+          <p id="contract-form-error" class="form-error" role="alert" aria-live="polite"></p>
+          <button class="button w-full sm:w-auto" type="submit">Добавить контракт</button>
+        </form>
+      </section>
 
-    <section class="card" aria-labelledby="new-task-title">
-      <h2 id="new-task-title">Новая задача</h2>
+      <section class="card lg:mb-0" aria-labelledby="new-task-title">
+        <h2 id="new-task-title">Новая задача</h2>
 
-      <form id="task-form" novalidate>
-        <div class="form-grid">
-          <label class="field field--wide">
-            <span>Название</span>
-            <input id="title" name="title" type="text" placeholder="Например, написать отчёт" required>
-          </label>
+        <form id="task-form" novalidate>
+          <div class="form-grid">
+            <label class="field field--wide">
+              <span>Название</span>
+              <input id="title" name="title" type="text" placeholder="Например, написать отчёт" required>
+            </label>
 
-          <label class="field">
-            <span>Проект</span>
-            <input id="project" name="project" type="text" placeholder="Например, Альфа" required>
-          </label>
+            <label class="field">
+              <span>Проект</span>
+              <input id="project" name="project" type="text" placeholder="Например, Альфа" required>
+            </label>
 
-          <label class="field">
-            <span>Срок</span>
-            <input id="deadline" name="deadline" type="date" required>
-          </label>
+            <label class="field">
+              <span>Срок</span>
+              <input id="deadline" name="deadline" type="date" required>
+            </label>
 
-          <label class="field">
-            <span>Оценка в часах</span>
-            <input id="estimate" name="estimate" type="number" min="0.5" step="0.5" placeholder="1,5" inputmode="decimal" required>
-          </label>
+            <label class="field">
+              <span>Оценка в часах</span>
+              <input id="estimate" name="estimate" type="number" min="0.5" step="0.5" placeholder="1,5" inputmode="decimal" required>
+            </label>
 
-          <label class="field">
-            <span>Статус</span>
-            <select id="status" name="status" required>
-              <option value="В плане">В плане</option>
-              <option value="В работе">В работе</option>
-              <option value="Готово">Готово</option>
-            </select>
-          </label>
+            <label class="field">
+              <span>Статус</span>
+              <select id="status" name="status" required>
+                <option value="В плане">В плане</option>
+                <option value="В работе">В работе</option>
+                <option value="Готово">Готово</option>
+              </select>
+            </label>
 
-          <label class="field">
-            <span>Контракт</span>
-            <select id="contract" name="contract">
-              <option value="">Без контракта</option>
-            </select>
-          </label>
-        </div>
+            <label class="field">
+              <span>Контракт</span>
+              <select id="contract" name="contract">
+                <option value="">Без контракта</option>
+              </select>
+            </label>
+          </div>
 
-        <p id="form-error" class="form-error" role="alert" aria-live="polite"></p>
-        <button class="button" type="submit">Добавить задачу</button>
-      </form>
-    </section>
+          <p id="form-error" class="form-error" role="alert" aria-live="polite"></p>
+          <button class="button" type="submit">Добавить задачу</button>
+        </form>
+      </section>
+    </div>
 
     <section class="contracts" aria-labelledby="contracts-title">
       <h2 id="contracts-title">Контракты</h2>
@@ -104,7 +106,7 @@
         <h2 id="tasks-title">Задачи</h2>
         <span id="tasks-count" class="tasks__count">0 задач</span>
       </div>
-      <div id="tasks-list" class="tasks__list"></div>
+      <div id="tasks-list" class="tasks__list [&_.task]:gap-3 [&_.task]:p-4 [&_.task__main]:min-w-0 [&_.task__title]:line-clamp-2 [&_.task__delete]:min-h-11 md:[&_.task]:grid-cols-2 md:[&_.task__main]:col-span-2 lg:[&_.task]:grid-cols-[minmax(190px,1.4fr)_repeat(3,minmax(95px,0.65fr))_auto_auto] lg:[&_.task__main]:col-span-1"></div>
       <p id="empty-state" class="empty-state">Задач пока нет. Добавьте первую задачу выше.</p>
     </section>
   </main>
