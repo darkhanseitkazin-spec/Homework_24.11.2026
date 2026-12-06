@@ -36,7 +36,7 @@ function isValidStoredTask(task) {
     typeof task.project === "string" &&
     task.project.trim() &&
     typeof task.deadline === "string" &&
-    /^\d{4}-\d{2}-\d{2}$/.test(task.deadline) &&
+    isValidDateString(task.deadline) &&
     Number.isFinite(task.estimate) &&
     task.estimate > 0 &&
     task.estimate * 2 % 1 === 0 &&
@@ -45,21 +45,56 @@ function isValidStoredTask(task) {
   );
 }
 
-function saveTasks() {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
+function isValidDateString(date) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) {
+    return false;
+  }
+
+  const [year, month, day] = date.split("-").map(Number);
+  const parsedDate = new Date(Date.UTC(year, month - 1, day));
+
+  return parsedDate.getUTCFullYear() === year &&
+    parsedDate.getUTCMonth() === month - 1 &&
+    parsedDate.getUTCDate() === day;
+}
+
+function saveTasks(tasksToSave = tasks) {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(tasksToSave));
+    return true;
+  } catch (error) {
+    return false;
+  }
 }
 
 function loadContracts() {
   try {
     const savedContracts = JSON.parse(localStorage.getItem(CONTRACTS_STORAGE_KEY));
-    return Array.isArray(savedContracts) ? savedContracts : [];
+    return Array.isArray(savedContracts) ? savedContracts.filter(isValidStoredContract) : [];
   } catch (error) {
     return [];
   }
 }
 
-function saveContracts() {
-  localStorage.setItem(CONTRACTS_STORAGE_KEY, JSON.stringify(contracts));
+function isValidStoredContract(contract) {
+  return Boolean(
+    contract &&
+    typeof contract.id === "string" &&
+    typeof contract.name === "string" &&
+    contract.name.trim() &&
+    Number.isFinite(contract.limit) &&
+    contract.limit > 0 &&
+    contract.limit * 2 % 1 === 0
+  );
+}
+
+function saveContracts(contractsToSave = contracts) {
+  try {
+    localStorage.setItem(CONTRACTS_STORAGE_KEY, JSON.stringify(contractsToSave));
+    return true;
+  } catch (error) {
+    return false;
+  }
 }
 
 function formatDate(date) {
@@ -211,8 +246,14 @@ function renderContracts() {
 }
 
 function deleteTask(taskId) {
-  tasks = tasks.filter((task) => task.id !== taskId);
-  saveTasks();
+  const nextTasks = tasks.filter((task) => task.id !== taskId);
+
+  if (!saveTasks(nextTasks)) {
+    errorMessage.textContent = "Не удалось сохранить изменения. Проверьте доступ к хранилищу браузера.";
+    return;
+  }
+
+  tasks = nextTasks;
   renderTasks();
 }
 
@@ -306,7 +347,7 @@ function validateContract(contract) {
 }
 
 function validateTask(task) {
-  if (!task.title || !task.project || !task.deadline) {
+  if (!task.title || !task.project || !isValidDateString(task.deadline)) {
     return "Заполните все поля.";
   }
 
@@ -341,8 +382,14 @@ contractForm.addEventListener("submit", (event) => {
     return;
   }
 
-  contracts.push(contract);
-  saveContracts();
+  const nextContracts = [...contracts, contract];
+
+  if (!saveContracts(nextContracts)) {
+    contractFormError.textContent = "Не удалось сохранить контракт. Проверьте доступ к хранилищу браузера.";
+    return;
+  }
+
+  contracts = nextContracts;
   renderContracts();
   contractForm.reset();
   contractFormError.textContent = "";
@@ -369,8 +416,14 @@ form.addEventListener("submit", (event) => {
     return;
   }
 
-  tasks.push(task);
-  saveTasks();
+  const nextTasks = [...tasks, task];
+
+  if (!saveTasks(nextTasks)) {
+    errorMessage.textContent = "Не удалось сохранить задачу. Проверьте доступ к хранилищу браузера.";
+    return;
+  }
+
+  tasks = nextTasks;
   renderTasks();
   form.reset();
   errorMessage.textContent = "";
