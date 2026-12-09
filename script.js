@@ -23,6 +23,8 @@ const projectSummaries = document.querySelector("#project-summaries");
 const summariesEmptyState = document.querySelector("#summaries-empty-state");
 const tipText = document.querySelector("#tip-text");
 const nextTipButton = document.querySelector("#next-tip");
+const titleInput = document.querySelector("#title");
+const titleCharacterCount = document.querySelector("#title-character-count");
 
 let tasks = loadTasks();
 let contracts = loadContracts();
@@ -30,6 +32,10 @@ let contracts = loadContracts();
 function showGreeting() {
   tipIndex = Math.floor(Math.random() * tips.length);
   tipText.textContent = tips[tipIndex];
+}
+
+function updateTaskTitleCharacterCount() {
+  titleCharacterCount.textContent = `${titleInput.value.length} / 200`;
 }
 
 function showNextTip() {
@@ -391,6 +397,7 @@ function validateTask(task) {
 }
 
 nextTipButton.addEventListener("click", showNextTip);
+titleInput.addEventListener("input", updateTaskTitleCharacterCount);
 
 contractForm.addEventListener("submit", (event) => {
   event.preventDefault();
@@ -452,9 +459,11 @@ form.addEventListener("submit", (event) => {
   tasks = nextTasks;
   renderTasks();
   form.reset();
+  updateTaskTitleCharacterCount();
   errorMessage.textContent = "";
   document.querySelector("#title").focus();
 });
 
 showGreeting();
+updateTaskTitleCharacterCount();
 renderTasks();

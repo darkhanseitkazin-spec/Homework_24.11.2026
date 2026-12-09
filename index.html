@@ -74,7 +74,8 @@
           <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
             <label class="grid gap-2 sm:col-span-2">
               <span class="font-bold">Название</span>
-              <input class="min-h-11 w-full rounded-field border border-outline bg-surface px-3.5 py-2.5 text-on-surface outline-none transition focus:border-primary focus:ring-3 focus:ring-primary/20" id="title" name="title" type="text" placeholder="Например, написать отчёт" required>
+              <input class="min-h-11 w-full rounded-field border border-outline bg-surface px-3.5 py-2.5 text-on-surface outline-none transition focus:border-primary focus:ring-3 focus:ring-primary/20" id="title" name="title" type="text" maxlength="200" placeholder="Например, написать отчёт" required>
+              <span id="title-character-count" class="text-sm text-on-surface-variant">0 / 200</span>
             </label>
 
             <label class="grid gap-2">
