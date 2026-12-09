@@ -1,6 +1,13 @@
 const STORAGE_KEY = "project-task-tracker-tasks";
 const CONTRACTS_STORAGE_KEY = "project-task-tracker-contracts";
 const ALLOWED_STATUSES = ["В плане", "В работе", "Готово"];
+const tips = [
+  "Разделяйте большую задачу на несколько маленьких шагов.",
+  "Сначала выберите одну задачу и доведите её до конца.",
+  "Проверяйте сроки задач в начале каждого рабочего дня."
+];
+
+let tipIndex = 0;
 
 const form = document.querySelector("#task-form");
 const errorMessage = document.querySelector("#form-error");
@@ -14,9 +21,26 @@ const emptyState = document.querySelector("#empty-state");
 const tasksCount = document.querySelector("#tasks-count");
 const projectSummaries = document.querySelector("#project-summaries");
 const summariesEmptyState = document.querySelector("#summaries-empty-state");
+const tipText = document.querySelector("#tip-text");
+const nextTipButton = document.querySelector("#next-tip");
 
 let tasks = loadTasks();
 let contracts = loadContracts();
+
+function showGreeting() {
+  tipIndex = Math.floor(Math.random() * tips.length);
+  tipText.textContent = tips[tipIndex];
+}
+
+function showNextTip() {
+  tipIndex = tipIndex + 1;
+
+  if (tipIndex >= tips.length) {
+    tipIndex = 0;
+  }
+
+  tipText.textContent = tips[tipIndex];
+}
 
 function loadTasks() {
   try {
@@ -366,6 +390,8 @@ function validateTask(task) {
   return "";
 }
 
+nextTipButton.addEventListener("click", showNextTip);
+
 contractForm.addEventListener("submit", (event) => {
   event.preventDefault();
 
@@ -430,4 +456,5 @@ form.addEventListener("submit", (event) => {
   document.querySelector("#title").focus();
 });
 
+showGreeting();
 renderTasks();
