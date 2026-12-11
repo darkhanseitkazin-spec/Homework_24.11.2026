@@ -138,20 +138,29 @@
     </section>
     <section class="mt-10 rounded-card border border-outline/20 bg-surface p-6 shadow-card" aria-labelledby="feedback-title">
       <h2 id="feedback-title" class="mb-6 text-2xl font-bold text-on-surface">Обратная связь</h2>
-      <form id="feedback-form" class="grid gap-5">
+      <form id="feedback-form" class="grid gap-5" novalidate>
         <label class="grid gap-2">
           <span class="font-bold">Имя</span>
-          <input class="min-h-11 w-full rounded-field border border-outline bg-surface px-3.5 py-2.5 text-on-surface outline-none transition focus:border-primary focus:ring-3 focus:ring-primary/20" name="name" type="text">
+          <input class="min-h-11 w-full rounded-field border border-outline bg-surface px-3.5 py-2.5 text-on-surface outline-none transition focus:border-primary focus:ring-3 focus:ring-primary/20" name="name" type="text" aria-describedby="feedback-name-error">
+          <p id="feedback-name-error" class="min-h-5 text-sm text-error" aria-live="polite"></p>
         </label>
 
         <label class="grid gap-2">
           <span class="font-bold">E-mail/Номер</span>
-          <input class="min-h-11 w-full rounded-field border border-outline bg-surface px-3.5 py-2.5 text-on-surface outline-none transition focus:border-primary focus:ring-3 focus:ring-primary/20" name="contact" type="text">
+          <input class="min-h-11 w-full rounded-field border border-outline bg-surface px-3.5 py-2.5 text-on-surface outline-none transition focus:border-primary focus:ring-3 focus:ring-primary/20" name="contact" type="text" aria-describedby="feedback-contact-error">
+          <p id="feedback-contact-error" class="min-h-5 text-sm text-error" aria-live="polite"></p>
+        </label>
+
+        <label class="grid gap-2">
+          <span class="font-bold">Телефон</span>
+          <input class="min-h-11 w-full rounded-field border border-outline bg-surface px-3.5 py-2.5 text-on-surface outline-none transition focus:border-primary focus:ring-3 focus:ring-primary/20" name="phone" type="tel" inputmode="numeric" aria-describedby="feedback-phone-error">
+          <p id="feedback-phone-error" class="min-h-5 text-sm text-error" aria-live="polite"></p>
         </label>
 
         <label class="grid gap-2">
           <span class="font-bold">Сообщение</span>
-          <textarea class="min-h-32 w-full resize-y rounded-field border border-outline bg-surface px-3.5 py-2.5 text-on-surface outline-none transition focus:border-primary focus:ring-3 focus:ring-primary/20" name="message"></textarea>
+          <textarea class="min-h-32 w-full resize-y rounded-field border border-outline bg-surface px-3.5 py-2.5 text-on-surface outline-none transition focus:border-primary focus:ring-3 focus:ring-primary/20" name="message" aria-describedby="feedback-message-error"></textarea>
+          <p id="feedback-message-error" class="min-h-5 text-sm text-error" aria-live="polite"></p>
         </label>
 
         <button class="min-h-11 w-full rounded-field bg-primary px-5 py-3 font-bold text-on-primary shadow-md transition hover:bg-primary/90 active:translate-y-px sm:w-auto sm:justify-self-start" type="submit">Отправить</button>
