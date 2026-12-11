@@ -136,6 +136,28 @@
       <div id="tasks-list" class="grid gap-3 [&_.task]:grid-cols-1 [&_.task]:items-center [&_.task]:gap-3 [&_.task]:rounded-card [&_.task]:border [&_.task]:border-outline/20 [&_.task]:bg-surface [&_.task]:p-4 [&_.task]:shadow-card [&_.task__main]:min-w-0 [&_.task__title]:mb-1 [&_.task__title]:line-clamp-2 [&_.task__title]:[overflow-wrap:anywhere] [&_.task__title]:font-bold [&_.task__project]:[overflow-wrap:anywhere] [&_.task__project]:text-sm [&_.task__project]:text-on-surface-variant [&_.task__meta]:grid [&_.task__meta]:gap-1 [&_.task__meta-label]:text-sm [&_.task__meta-label]:text-on-surface-variant [&_.task__meta-value]:text-sm [&_.task__meta-value]:font-bold [&_.status]:justify-self-start [&_.status]:rounded-pill [&_.status]:px-2.5 [&_.status]:py-1.5 [&_.status]:text-sm [&_.status]:font-bold [&_.status--planned]:bg-primary-container [&_.status--planned]:text-on-primary-container [&_.status--progress]:bg-secondary-container [&_.status--progress]:text-on-secondary-container [&_.status--done]:bg-primary-container [&_.status--done]:text-on-primary-container [&_.task__delete]:min-h-11 [&_.task__delete]:w-full [&_.task__delete]:rounded-field [&_.task__delete]:border [&_.task__delete]:border-outline [&_.task__delete]:bg-surface [&_.task__delete]:px-3.5 [&_.task__delete]:py-2.5 [&_.task__delete]:font-bold [&_.task__delete]:text-on-surface-variant [&_.task__delete]:transition [&_.task__delete]:hover:bg-page-background sm:[&_.task]:grid-cols-2 sm:[&_.task]:gap-5 sm:[&_.task]:px-[22px] sm:[&_.task]:py-5 sm:[&_.task__title]:line-clamp-none sm:[&_.task__delete]:justify-self-end sm:[&_.task__delete]:w-auto md:[&_.task__main]:col-span-2 lg:[&_.task]:grid-cols-[minmax(190px,1.4fr)_repeat(3,minmax(95px,0.65fr))_auto_auto] lg:[&_.task__main]:col-span-1"></div>
       <p id="empty-state" class="rounded-card border border-dashed border-outline p-8 text-center text-on-surface-variant">Задач пока нет. Добавьте первую задачу выше.</p>
     </section>
+    <section class="mt-10 rounded-card border border-outline/20 bg-surface p-6 shadow-card" aria-labelledby="feedback-title">
+      <h2 id="feedback-title" class="mb-6 text-2xl font-bold text-on-surface">Обратная связь</h2>
+      <form id="feedback-form" class="grid gap-5">
+        <label class="grid gap-2">
+          <span class="font-bold">Имя</span>
+          <input class="min-h-11 w-full rounded-field border border-outline bg-surface px-3.5 py-2.5 text-on-surface outline-none transition focus:border-primary focus:ring-3 focus:ring-primary/20" name="name" type="text">
+        </label>
+
+        <label class="grid gap-2">
+          <span class="font-bold">E-mail/Номер</span>
+          <input class="min-h-11 w-full rounded-field border border-outline bg-surface px-3.5 py-2.5 text-on-surface outline-none transition focus:border-primary focus:ring-3 focus:ring-primary/20" name="contact" type="text">
+        </label>
+
+        <label class="grid gap-2">
+          <span class="font-bold">Сообщение</span>
+          <textarea class="min-h-32 w-full resize-y rounded-field border border-outline bg-surface px-3.5 py-2.5 text-on-surface outline-none transition focus:border-primary focus:ring-3 focus:ring-primary/20" name="message"></textarea>
+        </label>
+
+        <button class="min-h-11 w-full rounded-field bg-primary px-5 py-3 font-bold text-on-primary shadow-md transition hover:bg-primary/90 active:translate-y-px sm:w-auto sm:justify-self-start" type="submit">Отправить</button>
+      </form>
+      <p id="feedback-success" class="mt-4 min-h-5 font-semibold text-on-surface" aria-live="polite"></p>
+    </section>
   </main>
 
   <script src="script.js"></script>

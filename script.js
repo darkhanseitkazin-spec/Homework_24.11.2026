@@ -25,6 +25,8 @@ const tipText = document.querySelector("#tip-text");
 const nextTipButton = document.querySelector("#next-tip");
 const titleInput = document.querySelector("#title");
 const titleCharacterCount = document.querySelector("#title-character-count");
+const feedbackForm = document.querySelector("#feedback-form");
+const feedbackSuccess = document.querySelector("#feedback-success");
 
 let tasks = loadTasks();
 let contracts = loadContracts();
@@ -398,6 +400,12 @@ function validateTask(task) {
 
 nextTipButton.addEventListener("click", showNextTip);
 titleInput.addEventListener("input", updateTaskTitleCharacterCount);
+
+feedbackForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  feedbackForm.reset();
+  feedbackSuccess.textContent = "Спасибо, сообщение получено";
+});
 
 contractForm.addEventListener("submit", (event) => {
   event.preventDefault();
