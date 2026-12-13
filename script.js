@@ -35,6 +35,12 @@ const feedbackNameError = document.querySelector("#feedback-name-error");
 const feedbackContactError = document.querySelector("#feedback-contact-error");
 const feedbackPhoneError = document.querySelector("#feedback-phone-error");
 const feedbackMessageError = document.querySelector("#feedback-message-error");
+const feedbackErrorByInput = new Map([
+  [feedbackNameInput, feedbackNameError],
+  [feedbackContactInput, feedbackContactError],
+  [feedbackPhoneInput, feedbackPhoneError],
+  [feedbackMessageInput, feedbackMessageError]
+]);
 
 let tasks = loadTasks();
 let contracts = loadContracts();
@@ -87,6 +93,12 @@ function addFeedbackPhonePrefix() {
   if (!feedbackPhoneInput.value) {
     feedbackPhoneInput.value = "+";
   }
+}
+
+// Очищает ошибку поля после его исправления.
+function clearFeedbackFieldError(event) {
+  const errorElement = feedbackErrorByInput.get(event.currentTarget);
+  errorElement.textContent = "";
 }
 
 function showNextTip() {
@@ -451,9 +463,15 @@ nextTipButton.addEventListener("click", showNextTip);
 titleInput.addEventListener("input", updateTaskTitleCharacterCount);
 feedbackPhoneInput.addEventListener("focus", addFeedbackPhonePrefix);
 feedbackPhoneInput.addEventListener("input", formatFeedbackPhone);
+feedbackNameInput.addEventListener("input", clearFeedbackFieldError);
+feedbackContactInput.addEventListener("input", clearFeedbackFieldError);
+feedbackPhoneInput.addEventListener("input", clearFeedbackFieldError);
+feedbackMessageInput.addEventListener("input", clearFeedbackFieldError);
 
 feedbackForm.addEventListener("submit", (event) => {
   event.preventDefault();
+
+  feedbackSuccess.textContent = "";
 
   const name = feedbackNameInput.value.trim();
   const contact = feedbackContactInput.value.trim();
