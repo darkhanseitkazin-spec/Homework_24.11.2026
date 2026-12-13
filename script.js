@@ -487,6 +487,9 @@ feedbackForm.addEventListener("submit", (event) => {
   if (!name) {
     feedbackNameError.textContent = "Имя и фамилия обязательны.";
     hasErrors = true;
+  } else if (name.length < 2) {
+    feedbackNameError.textContent = "Имя должно быть не короче 2 букв";
+    hasErrors = true;
   } else if (name.length > 100) {
     feedbackNameError.textContent = "Имя не должно превышать 100 символов.";
     hasErrors = true;
