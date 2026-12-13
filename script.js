@@ -29,6 +29,7 @@ const feedbackForm = document.querySelector("#feedback-form");
 const feedbackSuccess = document.querySelector("#feedback-success");
 const feedbackNameInput = feedbackForm.elements.namedItem("name");
 const feedbackContactInput = feedbackForm.elements.namedItem("contact");
+const feedbackPhoneInput = feedbackForm.elements.namedItem("phone");
 const feedbackNameError = document.querySelector("#feedback-name-error");
 const feedbackContactError = document.querySelector("#feedback-contact-error");
 
@@ -42,6 +43,47 @@ function showGreeting() {
 
 function updateTaskTitleCharacterCount() {
   titleCharacterCount.textContent = `${titleInput.value.length} / 200`;
+}
+
+// Форматирует введённые цифры телефона по маске +7 (xxx) xxx xx xx.
+function formatFeedbackPhone() {
+  const digits = feedbackPhoneInput.value.replace(/\D/g, "").slice(0, 11);
+
+  if (!digits) {
+    feedbackPhoneInput.value = "+";
+    return;
+  }
+
+  let formattedPhone = `+${digits[0]}`;
+
+  if (digits.length > 1) {
+    formattedPhone += ` (${digits.slice(1, 4)}`;
+  }
+
+  if (digits.length >= 4) {
+    formattedPhone += ")";
+  }
+
+  if (digits.length > 4) {
+    formattedPhone += ` ${digits.slice(4, 7)}`;
+  }
+
+  if (digits.length > 7) {
+    formattedPhone += ` ${digits.slice(7, 9)}`;
+  }
+
+  if (digits.length > 9) {
+    formattedPhone += ` ${digits.slice(9, 11)}`;
+  }
+
+  feedbackPhoneInput.value = formattedPhone;
+}
+
+// Добавляет знак + при переходе в пустое поле телефона.
+function addFeedbackPhonePrefix() {
+  if (!feedbackPhoneInput.value) {
+    feedbackPhoneInput.value = "+";
+  }
 }
 
 function showNextTip() {
@@ -404,6 +446,8 @@ function validateTask(task) {
 
 nextTipButton.addEventListener("click", showNextTip);
 titleInput.addEventListener("input", updateTaskTitleCharacterCount);
+feedbackPhoneInput.addEventListener("focus", addFeedbackPhonePrefix);
+feedbackPhoneInput.addEventListener("input", formatFeedbackPhone);
 
 feedbackForm.addEventListener("submit", (event) => {
   event.preventDefault();
