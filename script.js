@@ -27,6 +27,10 @@ const titleInput = document.querySelector("#title");
 const titleCharacterCount = document.querySelector("#title-character-count");
 const feedbackForm = document.querySelector("#feedback-form");
 const feedbackSuccess = document.querySelector("#feedback-success");
+const feedbackNameInput = feedbackForm.elements.namedItem("name");
+const feedbackContactInput = feedbackForm.elements.namedItem("contact");
+const feedbackNameError = document.querySelector("#feedback-name-error");
+const feedbackContactError = document.querySelector("#feedback-contact-error");
 
 let tasks = loadTasks();
 let contracts = loadContracts();
@@ -403,6 +407,51 @@ titleInput.addEventListener("input", updateTaskTitleCharacterCount);
 
 feedbackForm.addEventListener("submit", (event) => {
   event.preventDefault();
+
+  const name = feedbackNameInput.value.trim();
+  const contact = feedbackContactInput.value.trim();
+  let hasErrors = false;
+
+  feedbackNameError.textContent = "";
+  feedbackContactError.textContent = "";
+
+  if (!name) {
+    feedbackNameError.textContent = "Имя и фамилия обязательны.";
+    hasErrors = true;
+  } else if (name.length > 100) {
+    feedbackNameError.textContent = "Имя не должно превышать 100 символов.";
+    hasErrors = true;
+  } else if (!/^[\p{L}]+(?:[ -][\p{L}]+)*$/u.test(name)) {
+    feedbackNameError.textContent = "В имени разрешены только буквы, пробел и дефис.";
+    hasErrors = true;
+  }
+
+  if (!contact) {
+    feedbackContactError.textContent = "Введите email.";
+    hasErrors = true;
+  } else if (/\s/.test(contact)) {
+    feedbackContactError.textContent = "Email не должен содержать пробелы.";
+    hasErrors = true;
+  } else if (!contact.includes("@")) {
+    feedbackContactError.textContent = "Email должен содержать символ @.";
+    hasErrors = true;
+  } else if (!/^[^@]+@[^@]+\.[^@]+$/.test(contact)) {
+    feedbackContactError.textContent = "Введите домен после символа @.";
+    hasErrors = true;
+  } else if (contact.length > 254) {
+    feedbackContactError.textContent = "Email не должен превышать 254 символа.";
+    hasErrors = true;
+  }
+
+  if (hasErrors) {
+    if (feedbackNameError.textContent) {
+      feedbackNameInput.focus();
+    } else {
+      feedbackContactInput.focus();
+    }
+    return;
+  }
+
   feedbackForm.reset();
   feedbackSuccess.textContent = "Спасибо, сообщение получено";
 });
