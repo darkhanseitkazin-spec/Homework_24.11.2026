@@ -45,7 +45,7 @@ function showGreeting() {
 }
 
 function updateTaskTitleCharacterCount() {
-  titleCharacterCount.textContent = `${titleInput.value.length} / 200`;
+  titleCharacterCount.textContent = `${titleInput.value.length} / 300`;
 }
 
 // Форматирует введённые цифры телефона по маске +7 (xxx) xxx xx xx.
