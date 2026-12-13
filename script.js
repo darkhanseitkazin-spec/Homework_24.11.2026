@@ -30,8 +30,11 @@ const feedbackSuccess = document.querySelector("#feedback-success");
 const feedbackNameInput = feedbackForm.elements.namedItem("name");
 const feedbackContactInput = feedbackForm.elements.namedItem("contact");
 const feedbackPhoneInput = feedbackForm.elements.namedItem("phone");
+const feedbackMessageInput = feedbackForm.elements.namedItem("message");
 const feedbackNameError = document.querySelector("#feedback-name-error");
 const feedbackContactError = document.querySelector("#feedback-contact-error");
+const feedbackPhoneError = document.querySelector("#feedback-phone-error");
+const feedbackMessageError = document.querySelector("#feedback-message-error");
 
 let tasks = loadTasks();
 let contracts = loadContracts();
@@ -454,10 +457,14 @@ feedbackForm.addEventListener("submit", (event) => {
 
   const name = feedbackNameInput.value.trim();
   const contact = feedbackContactInput.value.trim();
+  const phone = feedbackPhoneInput.value.trim();
+  const message = feedbackMessageInput.value.trim();
   let hasErrors = false;
 
   feedbackNameError.textContent = "";
   feedbackContactError.textContent = "";
+  feedbackPhoneError.textContent = "";
+  feedbackMessageError.textContent = "";
 
   if (!name) {
     feedbackNameError.textContent = "Имя и фамилия обязательны.";
@@ -487,11 +494,36 @@ feedbackForm.addEventListener("submit", (event) => {
     hasErrors = true;
   }
 
+  const phoneDigits = phone.replace(/\D/g, "");
+
+  if (!phoneDigits) {
+    feedbackPhoneError.textContent = "Введите номер телефона в формате +7 (xxx) xxx xx xx.";
+    hasErrors = true;
+  } else if (phoneDigits.length !== 11) {
+    feedbackPhoneError.textContent = "Номер телефона должен содержать 11 цифр.";
+    hasErrors = true;
+  } else if (!/^\+7 \(\d{3}\) \d{3} \d{2} \d{2}$/.test(phone)) {
+    feedbackPhoneError.textContent = "В номере телефона могут быть только цифры.";
+    hasErrors = true;
+  }
+
+  if (!message) {
+    feedbackMessageError.textContent = "Введите сообщение.";
+    hasErrors = true;
+  } else if (message.length > 300) {
+    feedbackMessageError.textContent = "Сообщение не должно превышать 300 символов.";
+    hasErrors = true;
+  }
+
   if (hasErrors) {
     if (feedbackNameError.textContent) {
       feedbackNameInput.focus();
-    } else {
+    } else if (feedbackContactError.textContent) {
       feedbackContactInput.focus();
+    } else if (feedbackPhoneError.textContent) {
+      feedbackPhoneInput.focus();
+    } else {
+      feedbackMessageInput.focus();
     }
     return;
   }
