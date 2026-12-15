@@ -22,7 +22,15 @@ const tasks = [
     hours: 2,
     status: 'Готово',
   },
+  {
+    title: 'Сдать ДЗ',
+    project: 'Бета',
+    dueDate: '2026-12-19',
+    hours: 1,
+    status: 'В плане',
+  },
 ]
+
 
 function App() {
   return (
