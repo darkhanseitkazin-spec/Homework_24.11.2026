@@ -1,4 +1,5 @@
 import TaskCard from './components/TaskCard.jsx'
+import Header from './components/Header.jsx'
 
 const tasks = [
   {
@@ -35,12 +36,10 @@ const tasks = [
 function App() {
   return (
     <main className="mx-auto min-h-screen w-full max-w-[1080px] px-4 py-10 font-sans sm:px-8 sm:py-14">
-      <header className="mb-8">
-        <p className="mb-2 text-sm font-bold uppercase tracking-[0.12em] text-primary">Мои проекты</p>
-        <h1 className="text-[clamp(34px,6vw,52px)] font-bold leading-tight tracking-[-0.04em] text-on-surface">
-          Трекер задач на React
-        </h1>
-      </header>
+      <Header
+        subtitle="Мои проекты"
+        title="Трекер задач на React"
+      />
       <section className="grid gap-3" aria-label="Список задач">
         {tasks.map((task) => (
           <TaskCard
