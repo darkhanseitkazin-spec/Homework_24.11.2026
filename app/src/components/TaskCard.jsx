@@ -26,7 +26,7 @@ function TaskCard({ title, project, dueDate, hours, status }) {
       <div className="grid gap-3 sm:grid-cols-3 sm:items-center sm:gap-6">
         <div>
           <p className="text-sm text-on-surface-variant">Срок</p>
-          <p className="font-bold text-on-surface">{formatDueDate(dueDate)}</p>
+          <p className="font-bold text-on-surface">{dueDate ? formatDueDate(dueDate) : 'Не указан'}</p>
         </div>
         <div>
           <p className="text-sm text-on-surface-variant">Оценка</p>
