@@ -16,7 +16,7 @@ function formatHours(hours) {
 }
 
 // Показывает карточку задачи с данными, полученными через props.
-function TaskCard({ title, project, dueDate, hours, status }) {
+function TaskCard({ id, title, project, dueDate, hours, status, onDelete }) {
   return (
     <article className="grid gap-4 rounded-card border border-outline/20 bg-surface p-5 shadow-card sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center">
       <div className="min-w-0">
@@ -35,6 +35,13 @@ function TaskCard({ title, project, dueDate, hours, status }) {
         <span className={`w-fit rounded-pill px-3 py-1.5 text-sm font-bold ${statusStyles[status]}`}>
           {status}
         </span>
+        <button
+          type="button"
+          className="w-fit rounded-lg bg-error px-4 py-2 font-bold text-on-error"
+          onClick={() => onDelete(id)}
+        >
+          Удалить
+        </button>
       </div>
     </article>
   )

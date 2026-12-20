@@ -48,6 +48,11 @@ function App() {
     setTasks((currentTasks) => [...currentTasks, task])
   }
 
+  // Удаляет задачу из массива состояния по её идентификатору.
+  function handleDeleteTask(taskId) {
+    setTasks((currentTasks) => currentTasks.filter((task) => task.id !== taskId))
+  }
+
   return (
     <main className="mx-auto min-h-screen w-full max-w-[1080px] px-4 py-10 font-sans sm:px-8 sm:py-14">
       <Header
@@ -68,11 +73,13 @@ function App() {
           {tasks.map((task) => (
             <TaskCard
               key={task.id}
+              id={task.id}
               title={task.title}
               project={task.project}
               dueDate={task.dueDate}
               hours={task.hours}
               status={task.status}
+              onDelete={handleDeleteTask}
             />
           ))}
         </section>
