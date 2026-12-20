@@ -37,7 +37,7 @@ function TaskCard({ id, title, project, dueDate, hours, status, onDelete }) {
         </span>
         <button
           type="button"
-          className="w-fit rounded-lg bg-error px-4 py-2 font-bold text-on-error"
+          className="w-fit rounded-lg border-2 border-error bg-error px-4 py-2 font-bold text-on-error shadow-md transition-colors hover:bg-error/85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-error"
           onClick={() => onDelete(id)}
         >
           Удалить
